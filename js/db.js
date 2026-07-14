@@ -51,6 +51,28 @@
     await c.auth.signOut();
   }
 
+  async function requestPasswordReset(email) {
+    const c = getClient();
+    if (!c) return { data: null, error: { message: 'Accounts aren\'t set up yet.' } };
+    const { data, error } = await c.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + '/reset-password.html'
+    });
+    return { data: data, error: error };
+  }
+
+  async function updatePassword(newPassword) {
+    const c = getClient();
+    if (!c) return { data: null, error: { message: 'Accounts aren\'t set up yet.' } };
+    const { data, error } = await c.auth.updateUser({ password: newPassword });
+    return { data: data, error: error };
+  }
+
+  function onAuthStateChange(callback) {
+    const c = getClient();
+    if (!c) return { data: { subscription: { unsubscribe: function () {} } } };
+    return c.auth.onAuthStateChange(callback);
+  }
+
   async function getSession() {
     const c = getClient();
     if (!c) return null;
@@ -182,6 +204,9 @@
     signUp: signUp,
     signIn: signIn,
     signOut: signOut,
+    requestPasswordReset: requestPasswordReset,
+    updatePassword: updatePassword,
+    onAuthStateChange: onAuthStateChange,
     getSession: getSession,
     getProfile: getProfile,
     saveProfile: saveProfile,

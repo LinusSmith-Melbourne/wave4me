@@ -1,0 +1,27 @@
+<!--
+  Reference copy of the "Confirm signup" email template — this is the email
+  Supabase Auth already sends automatically on every signup (confirmed by
+  the "Check your email to confirm your account" message in js/account.js).
+  Repurposed as Wave4Me's welcome email since it's the one email guaranteed
+  to reach every new user, without standing up a separate email service.
+
+  This file is NOT wired into supabase/config.toml and has no effect on its
+  own — `supabase config push` was deliberately not run here since it would
+  overwrite the project's Site URL / Redirect URL settings (configured via
+  the Dashboard, not tracked in this repo's config.toml) with CLI defaults.
+  Paste this content into the Supabase Dashboard by hand instead:
+  Authentication -> Emails -> Templates -> "Confirm signup".
+-->
+<h2 style="color:#163C52; font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 0 0 16px;">Welcome to Wave4Me</h2>
+<p style="font-family: -apple-system, Helvetica, Arial, sans-serif; color:#0F2E3D; font-size:15px; line-height:1.6; margin: 0 0 16px;">
+  Thanks for signing up. Wave4Me matches you to the best nearby surf spot using your skill level, gear, and live ocean conditions — one clear answer instead of five open browser tabs.
+</p>
+<p style="font-family: -apple-system, Helvetica, Arial, sans-serif; color:#0F2E3D; font-size:15px; line-height:1.6; margin: 0 0 8px;">
+  Confirm your email to get started:
+</p>
+<p style="text-align:center; margin: 28px 0;">
+  <a href="{{ .ConfirmationURL }}" style="background:#0EA0C7; color:#ffffff; padding:12px 28px; border-radius:999px; text-decoration:none; font-weight:700; font-family: -apple-system, Helvetica, Arial, sans-serif; display:inline-block;">Confirm my email</a>
+</p>
+<p style="font-family: -apple-system, Helvetica, Arial, sans-serif; color:#4B6B78; font-size:13px; margin: 24px 0 0;">
+  If you didn't sign up for Wave4Me, you can safely ignore this email.
+</p>

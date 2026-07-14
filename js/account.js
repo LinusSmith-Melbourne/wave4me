@@ -9,6 +9,11 @@
 
   const tabSignIn = document.getElementById('tabSignIn');
   const tabSignUp = document.getElementById('tabSignUp');
+  const modeSwitchRow = document.getElementById('modeSwitchRow');
+  const backToSignIn = document.getElementById('backToSignIn');
+  const backToSignInLink = document.getElementById('backToSignInLink');
+  const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+  const authPasswordField = document.getElementById('authPasswordField');
   const authForm = document.getElementById('authForm');
   const authEmail = document.getElementById('authEmail');
   const authPassword = document.getElementById('authPassword');
@@ -58,18 +63,25 @@
 
   function setMode(next) {
     mode = next;
+    const isForgot = mode === 'forgot';
     tabSignIn.classList.toggle('btn-primary', mode === 'signin');
     tabSignIn.classList.toggle('btn-secondary', mode !== 'signin');
     tabSignUp.classList.toggle('btn-primary', mode === 'signup');
     tabSignUp.classList.toggle('btn-secondary', mode !== 'signup');
-    authSubmit.textContent = mode === 'signin' ? 'Sign in' : 'Sign up';
+    authSubmit.textContent = mode === 'signin' ? 'Sign in' : mode === 'signup' ? 'Sign up' : 'Send reset link';
     planChoiceField.style.display = mode === 'signup' ? '' : 'none';
+    authPasswordField.style.display = isForgot ? 'none' : '';
+    authPassword.required = !isForgot;
+    modeSwitchRow.style.display = isForgot ? 'none' : 'flex';
+    backToSignIn.style.display = isForgot ? '' : 'none';
     authError.textContent = '';
     authError.style.color = '';
   }
 
   tabSignIn.addEventListener('click', function () { setMode('signin'); });
   tabSignUp.addEventListener('click', function () { setMode('signup'); });
+  forgotPasswordLink.addEventListener('click', function (e) { e.preventDefault(); setMode('forgot'); });
+  backToSignInLink.addEventListener('click', function (e) { e.preventDefault(); setMode('signin'); });
 
   authForm.addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -77,6 +89,21 @@
     authError.style.color = '';
     const email = authEmail.value.trim();
     const password = authPassword.value;
+
+    if (mode === 'forgot') {
+      authSubmit.disabled = true;
+      const result = await db.requestPasswordReset(email);
+      authSubmit.disabled = false;
+      if (result.error) {
+        authError.textContent = result.error.message || 'Something went wrong.';
+        return;
+      }
+      setMode('signin');
+      authError.style.color = 'var(--good)';
+      authError.textContent = 'If that email has an account, we\'ve sent a password reset link.';
+      return;
+    }
+
     const planEl = document.querySelector('input[name="plan"]:checked');
     const wantsShredder = mode === 'signup' && planEl && planEl.value === 'shredder';
     const result = mode === 'signin' ? await db.signIn(email, password) : await db.signUp(email, password);
