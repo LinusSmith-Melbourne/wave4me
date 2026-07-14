@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account — Wave4Me</title>
+<meta name="description" content="Sign in and save your surf preferences so Find My Wave remembers you next time.">
+<link rel="icon" href="assets/wave4me-icon.jpg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0EA0C7">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="account">
+
+<nav class="nav" id="site-nav"></nav>
+
+<div class="page-header">
+  <span class="page-eyebrow">My Account</span>
+  <h1 class="page-title display" id="accountTitle">Save your preferences</h1>
+  <p class="page-lede" id="accountLede">Sign in to save your skill level, boards, and defaults so Find My Wave skips straight to your results next time.</p>
+</div>
+
+<section class="section">
+  <div class="form-shell">
+
+    <div class="report-note" id="checkoutStatus" style="margin-bottom:1.5rem; display:none;"></div>
+
+    <!-- Logged-out: sign up / sign in -->
+    <div id="authView" class="form-card" style="display:none;">
+      <div class="mode-switch-row" style="display:flex; gap:0.5rem; margin-bottom:1.5rem;">
+        <button type="button" class="btn btn-secondary" id="tabSignIn" style="flex:1;">Sign in</button>
+        <button type="button" class="btn btn-secondary" id="tabSignUp" style="flex:1;">Sign up</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <div class="field" style="margin-bottom:1rem;">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" name="authEmail" autocomplete="email" required>
+        </div>
+        <div class="field" style="margin-bottom:1rem;">
+          <label for="authPassword">Password</label>
+          <input type="password" id="authPassword" name="authPassword" autocomplete="current-password" minlength="6" required>
+        </div>
+
+        <div class="field" id="planChoiceField" style="margin-bottom:1rem; display:none;">
+          <label>Choose your plan</label>
+          <div class="choice-grid" id="planChoiceList">
+            <label class="choice"><input type="radio" name="plan" value="free" checked><span>Free</span></label>
+            <label class="choice"><input type="radio" name="plan" value="shredder"><span>Shredder — $10/month</span></label>
+          </div>
+        </div>
+
+        <span class="error-text" id="authError"></span>
+        <div class="form-actions" style="justify-content:flex-start; margin-top:0.5rem;">
+          <button type="submit" class="btn btn-primary" id="authSubmit">Sign in</button>
+        </div>
+      </form>
+
+      <div class="report-note" id="setupNote" style="margin-top:1.5rem; display:none;">
+        <div>Accounts aren't switched on yet — this page is ready to go as soon as the backend is connected.</div>
+      </div>
+    </div>
+
+    <!-- Logged-in: profile -->
+    <div id="profileView" class="form-card" style="display:none;">
+      <div class="field" style="margin-bottom:1.5rem;">
+        <label>Signed in as</label>
+        <div id="profileEmail" style="font-weight:700;"></div>
+      </div>
+
+      <div class="field" style="margin-bottom:1.5rem;">
+        <label>Plan</label>
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+          <span class="badge" id="planBadge">Free</span>
+          <button type="button" class="btn btn-secondary" id="upgradeBtn" style="display:none;">Upgrade to Shredder — $10/month</button>
+          <button type="button" class="btn btn-secondary" id="manageSubscriptionBtn" style="display:none;">Manage subscription</button>
+        </div>
+        <span class="error-text" id="upgradeError"></span>
+      </div>
+
+      <div class="field">
+        <label>Surfing skill level</label>
+        <div class="skill-list" id="profileSkillList"></div>
+      </div>
+
+      <div class="field" style="margin-top:1.5rem;">
+        <label>What size waves do you want?</label>
+        <div class="choice-grid" id="profileWaveTypeList"></div>
+      </div>
+
+      <div class="field" style="margin-top:1.5rem;">
+        <label>Boards you own</label>
+        <div class="board-list" id="profileBoardsList"></div>
+      </div>
+
+      <div class="field-row" style="margin-top:1.5rem;">
+        <div class="field range-field">
+          <label for="profileMaxTravel">Usual travel limit: <output id="profileMaxTravelOut">30</output> minutes</label>
+          <input type="range" id="profileMaxTravel" min="10" max="120" step="5" value="30">
+        </div>
+        <div class="field range-field">
+          <label for="profilePreferredHour">Usual surf time: <output id="profilePreferredHourOut">7am</output></label>
+          <input type="range" id="profilePreferredHour" min="5" max="17" step="1" value="7">
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:1.5rem;">
+        <label for="profileHomeLocation">Home location</label>
+        <input type="text" id="profileHomeLocation" name="profileHomeLocation" placeholder="Suburb, town, or postcode">
+      </div>
+
+      <span class="error-text" id="profileError"></span>
+      <span class="error-text" id="profileSaved" style="color:var(--good);"></span>
+
+      <div class="form-actions" style="margin-top:1.5rem;">
+        <button type="button" class="btn btn-secondary" id="signOutBtn">Sign out</button>
+        <button type="button" class="btn btn-primary" id="saveProfileBtn">Save preferences</button>
+      </div>
+      <p style="margin-top:1rem;"><a href="favorites.html">View my favourite spots &rarr;</a></p>
+      <p style="margin-top:0.5rem;"><a href="guides.html">Browse spot guides (Shredder perk) &rarr;</a></p>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer" id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/partials.js"></script>
+<script src="js/db.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

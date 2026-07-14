@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Wave4Me</title>
+<meta name="description" content="How Wave4Me matches surfers to spots, and where the ocean and weather data comes from.">
+<link rel="icon" href="assets/wave4me-icon.jpg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0EA0C7">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="about">
+
+<nav class="nav" id="site-nav"></nav>
+
+<div class="page-header">
+  <span class="page-eyebrow">About Wave4Me</span>
+  <p class="page-lede">Wave4Me takes what you tell us about yourself and matches it against ocean conditions, so you get one clear answer instead of five open browser tabs.</p>
+</div>
+
+<section class="section">
+  <div class="section-head">
+    <span class="section-eyebrow">How recommendations work</span>
+    <h2 class="section-title">Three inputs, one matched spot</h2>
+    <p class="section-body">Every recommendation runs through the same three stages.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-index">01</span>
+      <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
+      <h3>Filter by distance</h3>
+      <p>We drop any spot further than your maximum travel time, so you're never sent somewhere impractical.</p>
+    </div>
+    <div class="step">
+      <span class="step-index">02</span>
+      <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/><path d="M2 11c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/></svg></span>
+      <h3>Score by conditions</h3>
+      <p>Remaining spots are scored against your skill level, the wave size you're after, and your preferred time — swell, wind direction, and tide all factor in.</p>
+    </div>
+    <div class="step">
+      <span class="step-index">03</span>
+      <span class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="2" width="4" height="20" rx="2"/><path d="M6 8c-2 1-3 3-3 5s1 4 3 5"/><path d="M18 8c2 1 3 3 3 5s-1 4-3 5"/></svg></span>
+      <h3>Match your gear</h3>
+      <p>Board length, wax temperature band, and wetsuit thickness are worked out from your height, weight, skill, and the water temperature.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="section-head">
+    <span class="section-eyebrow">Data sources</span>
+    <h2 class="section-title">Where the ocean data comes from</h2>
+    <p class="section-body">Wave4Me is built to run on free, open marine and weather data — no paywalled forecasts.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <h3>Live ocean &amp; weather data</h3>
+      <p>Swell height and period, wind speed and direction, and water temperature — fetched fresh from open marine and weather data sources for every recommendation.</p>
+    </div>
+    <div class="contact-card">
+      <h3>Real wave buoys</h3>
+      <p>When a real government or regional wave buoy is nearby and you're asking about right now, we use its actual measured swell height and period instead of a forecast — ground truth, not a model.</p>
+    </div>
+    <div class="contact-card">
+      <h3>Location lookup</h3>
+      <p>Turns a typed location into coordinates so we can find and measure distance to nearby spots.</p>
+    </div>
+  </div>
+  <div class="report-note" style="margin-top:1.75rem;">
+    <div><strong>Swell, wind, and water temp are live.</strong> Buoy verification only applies to "right now" — it can't inform a forecast for a future day.</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="section-head">
+    <span class="section-eyebrow">About the founder</span>
+    <h2 class="section-title">Who built this</h2>
+  </div>
+  <div class="founder-card">
+    <figure class="founder-figure">
+      <img class="founder-photo" src="assets/founder.jpg" alt="Linus Smith, left, in a Venus Bay Surf Life Saving Club rescue jacket on the beach with two fellow surf lifesavers">
+      <figcaption class="founder-caption">Linus Smith (left)</figcaption>
+    </figure>
+    <div class="founder-bio">
+      <h3>Linus Smith</h3>
+      <p>Linus Smith grew up with the beaches of Eastern Victoria as his backyard. In 2026, he combined his love for surfing, software engineering, and helping others to create Wave4Me. Wave4Me gathers real-time surf data from open information sources to tailor a recommendation for where and when to surf, for you — no complex, hard-to-read swell reports, just digestible surfing information tailored to your needs.</p>
+      <div class="founder-links">
+        <a href="https://www.linkedin.com/in/linussmith" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+        <a href="https://www.instagram.com/linussmithh/" target="_blank" rel="noopener" class="btn btn-secondary">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/partials.js"></script>
+<script src="js/db.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

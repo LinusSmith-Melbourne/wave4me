@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find My Wave — Wave4Me</title>
+<meta name="description" content="Answer three quick questions and Wave4Me will match you to the best nearby surf spot and gear for the conditions.">
+<link rel="icon" href="assets/wave4me-icon.jpg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0EA0C7">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="find">
+
+<nav class="nav" id="site-nav"></nav>
+
+<div class="page-header">
+  <span class="page-eyebrow">Find My Wave</span>
+  <h1 class="page-title display" id="pageTitle">Three quick questions</h1>
+  <p class="page-lede" id="pageLede">Tell us where you are, how you surf, and what gear you've got — we'll match you to the best spot nearby.</p>
+</div>
+
+<section class="section" style="padding-top:1.5rem;">
+  <div class="form-shell">
+
+    <div id="formChrome">
+      <div class="progress" aria-hidden="true">
+        <div class="progress-step is-active" data-step="1"></div>
+        <div class="progress-step" data-step="2"></div>
+        <div class="progress-step" data-step="3"></div>
+      </div>
+      <div class="progress-labels">
+        <span class="is-current" data-label="1">Location</span>
+        <span data-label="2">Experience</span>
+        <span data-label="3">Equipment</span>
+      </div>
+    </div>
+
+    <form class="form-card" id="waveForm" novalidate style="margin-top:1.75rem;">
+
+      <div class="form-step is-active" data-step="1">
+        <h2>Where are you surfing from?</h2>
+        <p class="hint">We'll use this to find nearby breaks and filter by travel time.</p>
+
+        <div class="location-prompt" id="locationPrompt">
+          <span class="location-prompt-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>
+          <div class="location-prompt-copy">
+            <strong>Use your location for faster results</strong>
+            <p>We'll find breaks near you automatically — you can still edit it or type a location instead.</p>
+          </div>
+          <div class="location-prompt-actions">
+            <button type="button" class="btn btn-primary" id="locationPromptAllow">Use my location</button>
+            <button type="button" class="btn btn-secondary" id="locationPromptDismiss">I'll type it in</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="location">Current location</label>
+          <div class="location-row">
+            <input type="text" id="location" name="location" placeholder="Suburb, town, or postcode" autocomplete="off" maxlength="80">
+            <button type="button" class="btn-locate" id="locateBtn" aria-label="Use current location" title="Use current location">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            </button>
+          </div>
+          <span class="error-text" id="err-location"></span>
+        </div>
+        <div class="field range-field">
+          <label for="maxTravel">Maximum travel distance: <output id="maxTravelOut">30</output> minutes</label>
+          <input type="range" id="maxTravel" name="maxTravel" min="10" max="120" step="5" value="30">
+        </div>
+      </div>
+
+      <div class="form-step" data-step="2">
+        <h2>What do you want to surf?</h2>
+        <p class="hint">This shapes which conditions and spots suit you best.</p>
+
+        <div class="field">
+          <label>Surfing skill level</label>
+          <div class="skill-list">
+            <label class="skill-option">
+              <input type="radio" name="skill" value="first-timer">
+              <span><strong class="skill-option-title">First-timer</strong><span class="skill-option-desc">This is my first time surfing.</span></span>
+            </label>
+            <label class="skill-option">
+              <input type="radio" name="skill" value="beginner">
+              <span><strong class="skill-option-title">Beginner</strong><span class="skill-option-desc">Have stood up a few times, but don't get up consistently. I'd like to think I'm not a kook.</span></span>
+            </label>
+            <label class="skill-option">
+              <input type="radio" name="skill" value="competent-chilla">
+              <span><strong class="skill-option-title">Competent Chilla</strong><span class="skill-option-desc">I can stand on most waves. I can catch unbroken and decent waves and am working on consistency and turns. I'm best on a longboard but am working on my shortboard craft.</span></span>
+            </label>
+            <label class="skill-option">
+              <input type="radio" name="skill" value="intermediate" checked>
+              <span><strong class="skill-option-title">Intermediate</strong><span class="skill-option-desc">I am confident on most waves. I am honing my craft with my turns.</span></span>
+            </label>
+            <label class="skill-option">
+              <input type="radio" name="skill" value="advanced">
+              <span><strong class="skill-option-title">Advanced</strong><span class="skill-option-desc">I am consistently find barrels and good carves and turns. Call me Chicken Joe.</span></span>
+            </label>
+            <label class="skill-option">
+              <input type="radio" name="skill" value="expert">
+              <span><strong class="skill-option-title">Expert</strong><span class="skill-option-desc">I eat barrels, aerials, big turns and carves for breakfast. I'm basically Big Z.</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>What size waves do you want?</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="waveType" value="any" checked><span>I don't mind</span></label>
+            <label class="choice"><input type="radio" name="waveType" value="small"><span>Small, beginner waves</span></label>
+            <label class="choice"><input type="radio" name="waveType" value="intermediate"><span>Intermediate-level waves</span></label>
+            <label class="choice"><input type="radio" name="waveType" value="large"><span>Large, advanced waves (barrels)</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>How often do you surf?</label>
+          <div class="choice-grid">
+            <label class="choice"><input type="radio" name="frequency" value="never"><span>Never</span></label>
+            <label class="choice"><input type="radio" name="frequency" value="first"><span>First time</span></label>
+            <label class="choice"><input type="radio" name="frequency" value="very-rarely"><span>Very rarely</span></label>
+            <label class="choice"><input type="radio" name="frequency" value="rarely"><span>A few times a year</span></label>
+            <label class="choice"><input type="radio" name="frequency" value="monthly" checked><span>Monthly</span></label>
+            <label class="choice"><input type="radio" name="frequency" value="weekly"><span>Weekly</span></label>
+            <label class="choice"><input type="radio" name="frequency" value="frequent"><span>Multiple times a week</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Which day?</label>
+          <div class="choice-grid" id="dayList"></div>
+        </div>
+
+        <div class="field range-field">
+          <label for="preferredHour">Preferred time to surf: <output id="preferredHourOut">7am</output></label>
+          <input type="range" id="preferredHour" name="preferredHour" min="5" max="17" step="1" value="7">
+        </div>
+      </div>
+
+      <div class="form-step" data-step="3">
+        <h2>What are you riding?</h2>
+        <p class="hint">Used to fine-tune board, wax, and wetsuit advice.</p>
+
+        <div class="field">
+          <label>Boards you own</label>
+          <div class="board-list">
+            <label class="board-check"><input type="checkbox" name="boards" value="shortboard"> Shortboard</label>
+            <label class="board-check"><input type="checkbox" name="boards" value="fish"> Fish</label>
+            <label class="board-check"><input type="checkbox" name="boards" value="funboard"> Funboard / mid-length</label>
+            <label class="board-check"><input type="checkbox" name="boards" value="longboard"> Longboard</label>
+            <label class="board-check"><input type="checkbox" name="boards" value="softboard"> Soft-top</label>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="backBtn" disabled>Back</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn" style="display:none;">Get My Recommendation</button>
+      </div>
+    </form>
+
+    <div id="resultsSection" style="display:none;"></div>
+  </div>
+</section>
+
+<footer class="footer" id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/partials.js"></script>
+<script src="js/db.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/liveData.js"></script>
+<script src="js/recommendations.js"></script>
+<script src="js/form.js"></script>
+</body>
+</html>

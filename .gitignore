@@ -1,0 +1,11 @@
+# Local Netlify folder
+.netlify
+
+# macOS
+.DS_Store
+
+# Local Claude Code settings (user-specific, not shared config)
+.claude/settings.local.json
+
+# Local Supabase CLI state
+supabase/.temp

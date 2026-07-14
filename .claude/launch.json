@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "scratchpad-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8934", "--directory", "/private/tmp/claude-501/-Users-linussmith-Wave4Me-Claude/f14eec4a-d258-4b91-ac2e-a22c955fef15/scratchpad"],
+      "port": 8934
+    },
+    {
+      "name": "wave4me-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8935", "--directory", "/Users/linussmith/Wave4Me Claude"],
+      "port": 8935
+    }
+  ]
+}
