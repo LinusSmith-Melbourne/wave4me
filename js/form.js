@@ -596,35 +596,12 @@
     }
   }
 
-  const FREE_SEARCH_KEY = 'wave4me_free_search_used';
-
-  function renderSignupGate() {
-    formChrome.style.display = 'none';
-    form.style.display = 'none';
-    resultsSection.style.display = '';
-    pageTitle.textContent = 'Create an account to keep searching';
-    pageLede.textContent = "You've used your one free search — create an account to keep finding waves.";
-    resultsSection.innerHTML = `
-      <div class="report-note">
-        <div><strong>You've used your free search.</strong> Create a free account to keep using Find My Wave — it saves your skill level and favourite spots so you skip straight to your results next time. Takes a few seconds, no payment needed.</div>
-      </div>
-      <div class="form-actions" style="justify-content:flex-start; margin-top:1.5rem;">
-        <a class="btn btn-primary" href="account.html?mode=signup">Create an account</a>
-      </div>`;
-    window.scrollTo({ top: resultsSection.offsetTop - 100, behavior: 'smooth' });
-  }
-
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     if (!validateStep(3)) return;
     const input = collectInput();
 
     const db = window.Wave4Me.db;
-    const session = (db && db.isConfigured()) ? await db.getSession() : null;
-    if (!session && localStorage.getItem(FREE_SEARCH_KEY) === 'true') {
-      renderSignupGate();
-      return;
-    }
 
     formChrome.style.display = 'none';
     form.style.display = 'none';
@@ -639,7 +616,6 @@
 
     const result = await window.Wave4Me.recommend(input);
     const favorites = (db && db.isConfigured()) ? await db.getFavorites() : [];
-    if (!session) localStorage.setItem(FREE_SEARCH_KEY, 'true');
     pageTitle.textContent = 'Here are your recommendations';
     pageLede.textContent = `Matched to your ${skillLabel(input.skill)} level and where you told us you'd like to surf.`;
     renderResults(result, input, favorites);

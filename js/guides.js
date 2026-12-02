@@ -181,6 +181,8 @@
   guideSearch.addEventListener('input', function () { render(guideSearch.value); });
 
   function init() {
+    const countEl = document.getElementById('spotCount');
+    if (countEl) countEl.textContent = allSpots.length;
     renderFilters();
     render('');
   }

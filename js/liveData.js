@@ -121,6 +121,10 @@
   // request is genuinely for "right now", not a future day/hour.
   const BUOY_WFS_URL = 'https://geoserver-123.aodn.org.au/geoserver/ows';
   const BUOY_MAX_KM = 25;
+  // Buoys in sheltered water (inside sounds/bays) read much calmer/odder than the
+  // open coast next door, so they must not override the open-water model.
+  const SHELTERED_BUOYS = ['Cockburn Sound', 'Rosebud'];
+  const MAX_PLAUSIBLE_PERIOD_S = 22;
   const BUOY_MAX_AGE_HOURS = 3;
 
   function isRequestForNow(dayOffset, preferredHour) {
@@ -157,10 +161,20 @@
     }
   }
 
+  function buoyAgreesWithModel(buoy, modelHeight, modelPeriod) {
+    if (modelHeight > 0.2 && buoy.height != null) {
+      const ratio = buoy.height / modelHeight;
+      if (ratio > 2.5 || ratio < 0.4) return false;
+    }
+    if (buoy.period && modelPeriod && buoy.period < modelPeriod * 0.6) return false;
+    return true;
+  }
+
   function findNearbyBuoy(spot, buoys) {
     let best = null;
     let bestDist = Infinity;
     buoys.forEach(function (b) {
+      if (SHELTERED_BUOYS.indexOf(b.name) !== -1) return;
       const d = haversineKm(spot.lat, spot.lon, b.lat, b.lon);
       if (d < bestDist) { bestDist = d; best = b; }
     });
@@ -170,31 +184,59 @@
     return null;
   }
 
+  // Open-Meteo's marine/wind models are ~5-10 km grids, so spots in the same
+  // ~5 km cell share identical model data. Fetching one location per cell (using
+  // a real coastal spot's coordinates, never a cell centre that could be inland)
+  // keeps a 300-spot database from hammering the API.
+  const CELL_DEG = 0.05;
+  const CHUNK_SIZE = 50;
+
+  function cellKey(spot) {
+    return Math.round(spot.lat / CELL_DEG) + ':' + Math.round(spot.lon / CELL_DEG);
+  }
+
+  async function fetchOpenMeteoChunk(base, cells, hourly, extra) {
+    const lats = cells.map(function (c) { return c.lat.toFixed(4); }).join(',');
+    const lons = cells.map(function (c) { return c.lon.toFixed(4); }).join(',');
+    const url = `${base}?latitude=${lats}&longitude=${lons}&hourly=${hourly}${extra}&forecast_days=7&timezone=auto`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Open-Meteo request failed');
+    const json = await res.json();
+    return Array.isArray(json) ? json : [json];
+  }
+
+  async function fetchOpenMeteoAll(base, cells, hourly, extra) {
+    const chunks = [];
+    for (let i = 0; i < cells.length; i += CHUNK_SIZE) chunks.push(cells.slice(i, i + CHUNK_SIZE));
+    const parts = await Promise.all(chunks.map(function (chunk) { return fetchOpenMeteoChunk(base, chunk, hourly, extra); }));
+    return [].concat.apply([], parts);
+  }
+
   async function fetchLiveConditions(spots, dayOffset, preferredHour) {
     if (!spots.length) return { data: new Map(), usedLiveData: true };
     try {
-      const lats = spots.map(function (s) { return s.lat; }).join(',');
-      const lons = spots.map(function (s) { return s.lon; }).join(',');
-      const marineUrl = `https://marine-api.open-meteo.com/v1/marine?latitude=${lats}&longitude=${lons}&hourly=wave_height,wave_period,sea_surface_temperature&forecast_days=7&timezone=auto`;
-      const windUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=wind_speed_10m,wind_direction_10m&wind_speed_unit=kn&forecast_days=7&timezone=auto`;
+      const cellIndex = new Map();
+      const cells = [];
+      spots.forEach(function (spot) {
+        const key = cellKey(spot);
+        if (!cellIndex.has(key)) {
+          cellIndex.set(key, cells.length);
+          cells.push({ lat: spot.lat, lon: spot.lon });
+        }
+      });
       const wantsBuoys = isRequestForNow(dayOffset, preferredHour);
 
-      const [marineRes, windRes, buoys] = await Promise.all([
-        fetch(marineUrl),
-        fetch(windUrl),
+      const [marineArr, windArr, buoys] = await Promise.all([
+        fetchOpenMeteoAll('https://marine-api.open-meteo.com/v1/marine', cells, 'wave_height,wave_period,sea_surface_temperature', ''),
+        fetchOpenMeteoAll('https://api.open-meteo.com/v1/forecast', cells, 'wind_speed_10m,wind_direction_10m', '&wind_speed_unit=kn'),
         wantsBuoys ? fetchBuoyReadings() : Promise.resolve([])
       ]);
-      if (!marineRes.ok || !windRes.ok) throw new Error('Open-Meteo request failed');
-      const marineData = await marineRes.json();
-      const windData = await windRes.json();
-
-      const marineArr = Array.isArray(marineData) ? marineData : [marineData];
-      const windArr = Array.isArray(windData) ? windData : [windData];
 
       const dataMap = new Map();
-      spots.forEach(function (spot, i) {
-        const m = marineArr[i];
-        const w = windArr[i];
+      spots.forEach(function (spot) {
+        const ci = cellIndex.get(cellKey(spot));
+        const m = marineArr[ci];
+        const w = windArr[ci];
         const mIdx = hourIndexForTarget(m.hourly.time, dayOffset, preferredHour);
         const wIdx = hourIndexForTarget(w.hourly.time, dayOffset, preferredHour);
         let height = m.hourly.wave_height[mIdx];
@@ -206,9 +248,12 @@
         let buoyVerified = null;
         if (buoys.length) {
           const nearby = findNearbyBuoy(spot, buoys);
-          if (nearby) {
+          if (nearby && !buoyAgreesWithModel(nearby, height, period)) {
+            // A buoy that reads wildly differently from the open-water model is almost
+            // certainly in sheltered water (inside a bay or sound), not measuring this break.
+          } else if (nearby) {
             height = nearby.height;
-            if (nearby.period) period = nearby.period;
+            if (nearby.period && nearby.period <= MAX_PLAUSIBLE_PERIOD_S) period = nearby.period;
             buoyVerified = { name: nearby.name, distanceKm: nearby.distanceKm };
           }
         }
