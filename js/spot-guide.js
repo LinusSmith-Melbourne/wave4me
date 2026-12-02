@@ -1,5 +1,4 @@
 (function () {
-  const db = window.Wave4Me.db;
   const titleEl = document.getElementById('guideTitle');
   const ledeEl = document.getElementById('guideLede');
   const shell = document.getElementById('guideShell');
@@ -54,16 +53,7 @@
     shell.innerHTML = `<div class="report-note"><div>We couldn't find that spot. <a href="guides.html">Browse all spot guides</a>.</div></div>`;
   }
 
-  function renderLocked(spot) {
-    titleEl.textContent = spot.name;
-    ledeEl.textContent = `${spot.state} · ${skillLabel(spot.difficulty)}`;
-    shell.innerHTML = `
-      <div class="report-note">
-        <div><strong>Full spot guides are a Shredder perk.</strong> A written spot overview, live conditions, real tide, and driving directions for ${escapeHtml(spot.name)} are available on the Shredder plan ($10/month). <a href="account.html">Upgrade to Shredder</a>.</div>
-      </div>`;
-  }
-
-  async function renderUnlocked(spot) {
+  async function renderSpot(spot) {
     shell.innerHTML = `<div class="report-note"><div>Loading live conditions…</div></div>`;
     const currentHour = new Date().getHours();
 
@@ -124,17 +114,7 @@
       renderNotFound();
       return;
     }
-
-    if (!db.isConfigured()) {
-      renderLocked(spot);
-      return;
-    }
-    const subscription = await db.getSubscription();
-    if (subscription.plan !== 'shredder') {
-      renderLocked(spot);
-      return;
-    }
-    await renderUnlocked(spot);
+    await renderSpot(spot);
   }
 
   render();

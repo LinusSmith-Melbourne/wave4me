@@ -1,7 +1,7 @@
 (function () {
   const guideList = document.getElementById('guideList');
   const guideSearch = document.getElementById('guideSearch');
-  const filtersEl = document.getElementById('shredderFilters');
+  const filtersEl = document.getElementById('guideFilters');
 
   function escapeHtml(str) {
     return String(str)
@@ -96,14 +96,7 @@
     guideList.innerHTML = html;
   }
 
-  function renderUpsell() {
-    filtersEl.innerHTML = `
-      <div class="report-note" style="margin-bottom:1.5rem;">
-        <div><strong>Filter by skill level and find the closest spots to you</strong> — a Shredder perk. <a href="account.html">Upgrade to Shredder</a> to unlock skill filtering and distance sorting.</div>
-      </div>`;
-  }
-
-  function renderShredderFilters() {
+  function renderFilters() {
     filtersEl.innerHTML = `
       <div class="field" style="margin-bottom:1.25rem;">
         <label>Skill level</label>
@@ -187,21 +180,8 @@
 
   guideSearch.addEventListener('input', function () { render(guideSearch.value); });
 
-  async function init() {
-    const db = window.Wave4Me.db;
-    let isShredder = false;
-    if (db && db.isConfigured()) {
-      const session = await db.getSession();
-      if (session) {
-        const subscription = await db.getSubscription();
-        isShredder = subscription.plan === 'shredder';
-      }
-    }
-    if (isShredder) {
-      renderShredderFilters();
-    } else {
-      renderUpsell();
-    }
+  function init() {
+    renderFilters();
     render('');
   }
 

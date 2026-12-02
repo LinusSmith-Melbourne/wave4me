@@ -34,8 +34,7 @@ DATA FRESHNESS
 - Do not describe tide as "simulated" or "an estimate" — just describe tide direction and timing plainly if asked (e.g. tide movement is shown as rising or falling, with the next turn time).
 
 COST & ACCOUNTS
-- Getting a recommendation is free and doesn't require an account. After one free search, visitors need to create a free account to keep searching.
-- Free accounts can save up to 5 favourite spots. The Shredder plan ($10/month) adds unlimited favourites and full spot guides — live conditions, real tide, and driving directions for every spot. A Shredder subscription can be managed or cancelled any time from the Account page.
+- Wave4Me is completely free. Getting a recommendation doesn't require an account; after one free search, visitors create a free account to keep searching. Free accounts save skill level, boards and favourite spots (no limit), and everything else — spot guides with live conditions, real tide and driving directions, plus the Tips & Resources page — is open to everyone. There are no paid plans.
 - Nothing entered (location, skill, gear, height, weight, saved preferences) is sold to third parties.
 
 TROUBLESHOOTING

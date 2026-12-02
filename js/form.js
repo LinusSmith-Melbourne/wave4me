@@ -606,7 +606,7 @@
     pageLede.textContent = "You've used your one free search — create an account to keep finding waves.";
     resultsSection.innerHTML = `
       <div class="report-note">
-        <div><strong>You've used your free search.</strong> Create an account to keep using Find My Wave — stay on Free at no cost, or upgrade to Shredder ($10/month) for unlimited favourites and full spot guides. Takes a few seconds either way.</div>
+        <div><strong>You've used your free search.</strong> Create a free account to keep using Find My Wave — it saves your skill level and favourite spots so you skip straight to your results next time. Takes a few seconds, no payment needed.</div>
       </div>
       <div class="form-actions" style="justify-content:flex-start; margin-top:1.5rem;">
         <a class="btn btn-primary" href="account.html?mode=signup">Create an account</a>

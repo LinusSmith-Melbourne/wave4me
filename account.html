@@ -25,8 +25,6 @@
 <section class="section">
   <div class="form-shell">
 
-    <div class="report-note" id="checkoutStatus" style="margin-bottom:1.5rem; display:none;"></div>
-
     <!-- Logged-out: sign up / sign in -->
     <div id="authView" class="form-card" style="display:none;">
       <div class="mode-switch-row" id="modeSwitchRow" style="display:flex; gap:0.5rem; margin-bottom:1.5rem;">
@@ -48,14 +46,6 @@
           <a href="#" id="forgotPasswordLink" style="font-size:0.85rem; align-self:flex-start;">Forgot password?</a>
         </div>
 
-        <div class="field" id="planChoiceField" style="margin-bottom:1rem; display:none;">
-          <label>Choose your plan</label>
-          <div class="choice-grid" id="planChoiceList">
-            <label class="choice"><input type="radio" name="plan" value="free" checked><span>Free</span></label>
-            <label class="choice"><input type="radio" name="plan" value="shredder"><span>Shredder — $10/month</span></label>
-          </div>
-        </div>
-
         <span class="error-text" id="authError"></span>
         <div class="form-actions" style="justify-content:flex-start; margin-top:0.5rem;">
           <button type="submit" class="btn btn-primary" id="authSubmit">Sign in</button>
@@ -72,16 +62,6 @@
       <div class="field" style="margin-bottom:1.5rem;">
         <label>Signed in as</label>
         <div id="profileEmail" style="font-weight:700;"></div>
-      </div>
-
-      <div class="field" style="margin-bottom:1.5rem;">
-        <label>Plan</label>
-        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
-          <span class="badge" id="planBadge">Free</span>
-          <button type="button" class="btn btn-secondary" id="upgradeBtn" style="display:none;">Upgrade to Shredder — $10/month</button>
-          <button type="button" class="btn btn-secondary" id="manageSubscriptionBtn" style="display:none;">Manage subscription</button>
-        </div>
-        <span class="error-text" id="upgradeError"></span>
       </div>
 
       <div class="field">
@@ -123,8 +103,8 @@
         <button type="button" class="btn btn-primary" id="saveProfileBtn">Save preferences</button>
       </div>
       <p style="margin-top:1rem;"><a href="favorites.html">View my favourite spots &rarr;</a></p>
-      <p style="margin-top:0.5rem;"><a href="guides.html">Browse spot guides (Shredder perk) &rarr;</a></p>
-      <p style="margin-top:0.5rem;"><a href="tips.html">Tips &amp; resources (Shredder perk) &rarr;</a></p>
+      <p style="margin-top:0.5rem;"><a href="guides.html">Browse spot guides &rarr;</a></p>
+      <p style="margin-top:0.5rem;"><a href="tips.html">Tips &amp; resources &rarr;</a></p>
     </div>
 
   </div>

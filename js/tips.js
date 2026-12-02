@@ -1,5 +1,4 @@
 (function () {
-  const db = window.Wave4Me.db;
   const shell = document.getElementById('tipsShell');
 
   const CATEGORIES = [
@@ -74,29 +73,5 @@
       </div>`;
   }
 
-  function renderLocked() {
-    shell.innerHTML = `
-      <div class="report-note">
-        <div><strong>Tips &amp; resources are a Shredder perk.</strong> Curated gear hire, wax, budget wetsuit, and technique resources are available on the Shredder plan ($10/month). <a href="account.html">Upgrade to Shredder</a>.</div>
-      </div>`;
-  }
-
-  function renderUnlocked() {
-    shell.innerHTML = CATEGORIES.map(categoryHtml).join('');
-  }
-
-  async function render() {
-    if (!db.isConfigured()) {
-      renderLocked();
-      return;
-    }
-    const subscription = await db.getSubscription();
-    if (subscription.plan !== 'shredder') {
-      renderLocked();
-      return;
-    }
-    renderUnlocked();
-  }
-
-  render();
+  shell.innerHTML = CATEGORIES.map(categoryHtml).join('');
 })();
