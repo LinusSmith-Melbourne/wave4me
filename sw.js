@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wave4me-shell-v18';
+const CACHE_NAME = 'wave4me-shell-v19';
 
 const SHELL_FILES = [
   '/index.html',
@@ -50,24 +50,25 @@ self.addEventListener('activate', function (event) {
   );
 });
 
-// Cache-first for our own static shell files only. Everything else
-// (Open-Meteo, WorldTides, Mapbox, Supabase, Nominatim, third-party CDN
-// scripts) always goes to the network — surf conditions must never be
-// served stale from a cache.
+// Network-first for our own static shell files: visitors always get the latest
+// deploy when online, and the cache is only a fallback for offline use. Everything
+// else (Open-Meteo, WorldTides, Mapbox, Supabase, Nominatim, third-party CDN
+// scripts) always goes to the network — surf conditions must never be served
+// stale from a cache.
 self.addEventListener('fetch', function (event) {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin || event.request.method !== 'GET') return;
   if (!SHELL_FILES.includes(url.pathname)) return;
 
   event.respondWith(
-    caches.match(event.request).then(function (cached) {
-      if (cached) return cached;
-      return fetch(event.request).then(function (res) {
-        return caches.open(CACHE_NAME).then(function (cache) {
-          cache.put(event.request, res.clone());
-          return res;
-        });
-      });
+    fetch(event.request, { cache: 'no-cache' }).then(function (res) {
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then(function (cache) { cache.put(event.request, copy); });
+      }
+      return res;
+    }).catch(function () {
+      return caches.match(event.request);
     })
   );
 });
