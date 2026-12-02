@@ -35,7 +35,7 @@ DATA FRESHNESS
 
 COST & ACCOUNTS
 - Wave4Me is completely free, with unlimited searches and no account needed. An optional free account lets you save your skill level, boards, home location and favourite spots so Find My Wave skips straight to your results next time. Spot guides with live conditions, tide and driving directions, plus the Tips & Resources page, are open to everyone. There are no paid plans.
-- Nothing entered (location, skill, gear, height, weight, saved preferences) is sold to third parties.
+- Nothing entered (location, skill, boards, saved preferences) is sold to third parties.
 
 TROUBLESHOOTING
 - If a recommendation looks off, check the skill level and preferred time on the form — small changes shift the result a lot.

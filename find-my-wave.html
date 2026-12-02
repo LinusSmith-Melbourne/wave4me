@@ -129,19 +129,6 @@
         </div>
 
         <div class="field">
-          <label>How often do you surf?</label>
-          <div class="choice-grid">
-            <label class="choice"><input type="radio" name="frequency" value="never"><span>Never</span></label>
-            <label class="choice"><input type="radio" name="frequency" value="first"><span>First time</span></label>
-            <label class="choice"><input type="radio" name="frequency" value="very-rarely"><span>Very rarely</span></label>
-            <label class="choice"><input type="radio" name="frequency" value="rarely"><span>A few times a year</span></label>
-            <label class="choice"><input type="radio" name="frequency" value="monthly" checked><span>Monthly</span></label>
-            <label class="choice"><input type="radio" name="frequency" value="weekly"><span>Weekly</span></label>
-            <label class="choice"><input type="radio" name="frequency" value="frequent"><span>Multiple times a week</span></label>
-          </div>
-        </div>
-
-        <div class="field">
           <label>Which day?</label>
           <div class="choice-grid" id="dayList"></div>
         </div>
@@ -150,14 +137,19 @@
           <label for="preferredHour">Preferred time to surf: <output id="preferredHourOut">7am</output></label>
           <input type="range" id="preferredHour" name="preferredHour" min="5" max="17" step="1" value="7">
         </div>
+
+        <div class="field">
+          <label class="board-check"><input type="checkbox" name="cleanOnly" id="cleanOnly"> Only show clean conditions</label>
+          <p class="hint" style="margin:0.4rem 0 0;">Light or offshore wind only &mdash; no choppy onshore days.</p>
+        </div>
       </div>
 
       <div class="form-step" data-step="3">
         <h2>What are you riding?</h2>
-        <p class="hint">Used to fine-tune board, wax, and wetsuit advice.</p>
+        <p class="hint">Tick every board you&rsquo;re happy to take out today &mdash; we&rsquo;ll match your wave to the one that suits it best.</p>
 
         <div class="field">
-          <label>Boards you own</label>
+          <label>Which boards will you ride today?</label>
           <div class="board-list">
             <label class="board-check"><input type="checkbox" name="boards" value="shortboard"> Shortboard</label>
             <label class="board-check"><input type="checkbox" name="boards" value="fish"> Fish</label>

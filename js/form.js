@@ -231,7 +231,6 @@
   function collectInput() {
     const skillEl = form.querySelector('input[name="skill"]:checked');
     const waveTypeEl = form.querySelector('input[name="waveType"]:checked');
-    const frequencyEl = form.querySelector('input[name="frequency"]:checked');
     const boards = Array.prototype.slice.call(form.querySelectorAll('input[name="boards"]:checked')).map(function (el) { return el.value; });
     const preferredHour = Number(document.getElementById('preferredHour').value);
     const dayOffsetEl = form.querySelector('input[name="dayOffset"]:checked');
@@ -243,11 +242,11 @@
       maxTravel: Number(maxTravelInput.value),
       skill: skillEl ? skillEl.value : 'intermediate',
       waveType: waveTypeEl ? waveTypeEl.value : 'any',
-      frequency: frequencyEl ? frequencyEl.value : 'monthly',
       dayOffset: dayOffset,
       preferredHour: preferredHour,
       preferredTime: hourToBucket(preferredHour),
-      boards: boards
+      boards: boards,
+      cleanOnly: !!(document.getElementById('cleanOnly') && document.getElementById('cleanOnly').checked)
     };
   }
 
@@ -453,6 +452,14 @@
         ${top.hazards.map(function (h) { return `<p style="margin:0.4rem 0 0; color:var(--ink-soft); font-size:0.92rem;">${escapeHtml(h)}</p>`; }).join('')}
       </div>` : '';
 
+    const cleanNote = input.cleanOnly ? (result.cleanFallback ? `
+      <div class="report-note" style="margin-bottom:1.5rem;">
+        <div>No spots near you had clean conditions at that time, so we've shown the best of what's available instead. Try a different day or time for cleaner options.</div>
+      </div>` : `
+      <div class="report-note" style="margin-bottom:1.5rem; border-color:var(--good);">
+        <div>Showing clean conditions only &mdash; light or offshore wind.</div>
+      </div>`) : '';
+
     const fallbackNote = result.usedFallback ? `
       <div class="report-note">
         <div>No spots were within ${input.maxTravel} minutes, so we've shown the closest options instead — try increasing your travel distance for more choice.</div>
@@ -521,6 +528,7 @@
       ${warningsHtml}
       ${localKnowledgeHtml}
       ${liveDataNote}
+      ${cleanNote}
       ${fallbackLocationNote}
       ${routingEstimateNote}
       ${fallbackNote}

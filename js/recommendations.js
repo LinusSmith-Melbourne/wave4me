@@ -405,6 +405,40 @@
     return null;
   }
 
+  // Swell-height range (m) each board type is happiest in. A rider can bring several
+  // boards, so a spot scores well if at least one of them suits its swell.
+  const BOARD_SWELL_RANGE = {
+    softboard: [0.2, 1.2],
+    longboard: [0.3, 1.3],
+    funboard: [0.4, 1.5],
+    fish: [0.5, 1.5],
+    shortboard: [0.8, 3.0]
+  };
+  const BOARD_LABELS = { softboard: 'soft-top', longboard: 'longboard', funboard: 'funboard / mid-length', fish: 'fish', shortboard: 'shortboard' };
+
+  function boardFitDistance(board, height) {
+    const r = BOARD_SWELL_RANGE[board];
+    if (!r) return null;
+    if (height < r[0]) return r[0] - height;
+    if (height > r[1]) return height - r[1];
+    return 0;
+  }
+
+  function bestBoardFor(boards, height) {
+    let best = null;
+    (boards || []).forEach(function (b) {
+      const d = boardFitDistance(b, height);
+      if (d == null) return;
+      if (!best || d < best.distance) best = { board: b, distance: d };
+    });
+    return best;
+  }
+
+  // Clean = light wind (any direction) or a not-too-strong offshore.
+  function isClean(spot) {
+    return spot.wind.kmh <= 10 || (spot.wind.quality === 'offshore' && spot.wind.kmh <= 37);
+  }
+
   function scoreSpot(spot, input, seed) {
     let score = 100;
     score -= skillGapPenalty(input.skill, spot.difficulty);
@@ -414,6 +448,8 @@
     const wantsMatch = waveTypeMatches(input.waveType, spot.swell.height);
     if (wantsMatch === true) score += 22;
     if (wantsMatch === false) score -= 18;
+    const boardFit = bestBoardFor(input.boards, spot.swell.height);
+    if (boardFit) score += boardFit.distance === 0 ? 10 : -Math.min(14, Math.round(boardFit.distance * 14));
     score += (seed % 9) - 4;
     return score;
   }
@@ -474,7 +510,7 @@
     };
   }
 
-  function recommendBoard(input) {
+  function recommendBoard(input, top) {
     const BOARD_BY_SKILL = {
       'first-timer': { lengthFt: 8.0, type: 'Soft-top longboard' },
       'beginner': { lengthFt: 7.5, type: 'Longboard or soft-top funboard' },
@@ -486,21 +522,24 @@
     const pick = BOARD_BY_SKILL[input.skill] || BOARD_BY_SKILL.intermediate;
     const lengthFt = pick.lengthFt;
     const type = pick.type;
-
     const owns = input.boards || [];
-    const ownsMatch = owns.some(function (b) {
-      if (type.toLowerCase().indexOf('longboard') !== -1) return b === 'longboard' || b === 'funboard';
-      if (type.toLowerCase().indexOf('mid-length') !== -1 || type.toLowerCase().indexOf('fish') !== -1) return b === 'funboard' || b === 'fish';
-      return b === 'shortboard';
-    });
+    const swell = top && top.swell ? top.swell.height : null;
 
-    return {
-      lengthFt: lengthFt,
-      type: type,
-      note: ownsMatch
-        ? `Grab the board you've already got that's closest to ${lengthFt}' — good match for today.`
-        : `You don't have a ${type.toLowerCase()} listed — worth renting or borrowing one for these conditions.`
-    };
+    let note;
+    if (!owns.length) {
+      note = `You haven't picked a board — a ${type.toLowerCase()} suits your level and these conditions.`;
+    } else {
+      const fit = swell != null ? bestBoardFor(owns, swell) : null;
+      if (fit && fit.distance === 0) {
+        note = `Take your ${BOARD_LABELS[fit.board]} — it suits today's ${swell}m swell best of the boards you picked.`;
+      } else if (fit) {
+        note = `Your ${BOARD_LABELS[fit.board]} is the closest fit of the boards you picked, but it isn't ideal for ${swell}m swell — a ${type.toLowerCase()} would be better if you can borrow or rent one.`;
+      } else {
+        note = `Take the board you're most comfortable on — a ${type.toLowerCase()} suits your level.`;
+      }
+    }
+
+    return { lengthFt: lengthFt, type: type, note: note };
   }
 
   function recommendWax(waterTemp) {
@@ -589,8 +628,18 @@
       spot.tideTime = tide.tideTime;
     });
 
+    // "Only clean conditions": keep spots with light or offshore wind. If none qualify,
+    // fall back to everything and tell the user, rather than returning nothing.
+    let scoringPool = pool;
+    let cleanFallback = false;
+    if (input.cleanOnly) {
+      const clean = pool.filter(isClean);
+      if (clean.length) scoringPool = clean;
+      else cleanFallback = true;
+    }
+
     const seedBase = hashSeed((input.location || '') + input.preferredTime + input.skill);
-    const scored = pool.map(function (spot, i) {
+    const scored = scoringPool.map(function (spot, i) {
       return { spot: spot, score: scoreSpot(spot, input, seedBase + i * 7) };
     }).sort(function (a, b) { return b.score - a.score; });
 
@@ -638,11 +687,13 @@
       usedFallbackLocation: usedFallbackLocation,
       usedRealTide: usedRealTide,
       usedRealRouting: usedRealRouting,
+      cleanOnly: !!input.cleanOnly,
+      cleanFallback: cleanFallback,
       ranked: diverse,
       top: top,
       matchReasons: buildMatchReasons(top, input),
       warnings: buildWarnings(top, input),
-      board: recommendBoard(input),
+      board: recommendBoard(input, top),
       wax: recommendWax(top.waterTemp),
       wetsuit: recommendWetsuit(top.waterTemp)
     };
