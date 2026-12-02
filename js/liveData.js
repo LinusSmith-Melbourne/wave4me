@@ -100,7 +100,7 @@
     const waterTemp = 16 + (h % 10);
     return {
       swell: { height: Math.round(height * 10) / 10, period },
-      wind: { speed: windSpeed, dir: degToCompass(windDir), quality: classifyWind(windDir, spot.coastBearing) },
+      wind: { speed: windSpeed, kmh: Math.round(windSpeed * KMH_PER_KNOT), dir: degToCompass(windDir), quality: classifyWind(windDir, spot.coastBearing) },
       waterTemp,
       buoyVerified: null
     };
@@ -120,6 +120,9 @@
   // conditions only — never a forecast — so this only ever applies when the
   // request is genuinely for "right now", not a future day/hour.
   const BUOY_WFS_URL = 'https://geoserver-123.aodn.org.au/geoserver/ows';
+  // Wind is fetched and thresholded in knots (the Bureau of Meteorology's warning
+  // scale) and converted to km/h only for display.
+  const KMH_PER_KNOT = 1.852;
   const BUOY_MAX_KM = 25;
   // Buoys in sheltered water (inside sounds/bays) read much calmer/odder than the
   // open coast next door, so they must not override the open-water model.
@@ -260,7 +263,7 @@
 
         dataMap.set(spot.name, {
           swell: { height: Math.round(height * 10) / 10, period: Math.round(period) },
-          wind: { speed: Math.round(windSpeed), dir: degToCompass(windDir), quality: classifyWind(windDir, spot.coastBearing) },
+          wind: { speed: Math.round(windSpeed), kmh: Math.round(windSpeed * KMH_PER_KNOT), dir: degToCompass(windDir), quality: classifyWind(windDir, spot.coastBearing) },
           waterTemp: Math.round(waterTemp),
           buoyVerified: buoyVerified
         });

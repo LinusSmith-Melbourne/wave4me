@@ -42,7 +42,7 @@
           </div>
           <button type="button" class="btn btn-secondary remove-fav-btn" data-spot="${escapeHtml(spot.name)}" style="flex-shrink:0; padding:0.4rem 0.8rem; font-size:0.8rem;">Remove</button>
         </div>
-        <p style="margin:0.75rem 0 0;"><strong>${spot.swell.height}m @ ${spot.swell.period}s</strong> swell &middot; ${spot.wind.speed}kn ${spot.wind.dir} (${windQualityLabel(spot.wind.quality)}) &middot; ${spot.waterTemp}&deg;C water</p>
+        <p style="margin:0.75rem 0 0;"><strong>${spot.swell.height}m @ ${spot.swell.period}s</strong> swell &middot; ${spot.wind.kmh} km/h ${spot.wind.dir} (${windQualityLabel(spot.wind.quality)}) &middot; ${spot.waterTemp}&deg;C water</p>
         ${buoyNote}
       </div>`;
   }

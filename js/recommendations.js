@@ -434,11 +434,11 @@
       warnings.push('Wind is onshore right now, so it will be choppier than the forecast swell suggests. Best before midday if it swings offshore later.');
     }
     if (spot.wind.speed >= 48) {
-      warnings.push(`Wind is ${spot.wind.speed}kn — storm-force (BOM Storm Warning range). These are dangerous, unsurfable conditions regardless of swell or direction. Do not paddle out.`);
+      warnings.push(`Wind is ${spot.wind.kmh} km/h — storm-force (BOM Storm Warning range, 48+ knots). These are dangerous, unsurfable conditions regardless of swell or direction. Do not paddle out.`);
     } else if (spot.wind.speed >= 34) {
-      warnings.push(`Wind is ${spot.wind.speed}kn — gale-force (BOM Gale Warning range). Conditions will be genuinely dangerous and extremely rough no matter which way the wind is blowing. Strongly reconsider surfing.`);
+      warnings.push(`Wind is ${spot.wind.kmh} km/h — gale-force (BOM Gale Warning range, 34+ knots). Conditions will be genuinely dangerous and extremely rough no matter which way the wind is blowing. Strongly reconsider surfing.`);
     } else if (spot.wind.speed >= 25) {
-      warnings.push(`Wind is ${spot.wind.speed}kn — Strong Wind Warning range for coastal waters. Expect rough, blown-out conditions and real difficulty paddling, even if the direction looks favourable.`);
+      warnings.push(`Wind is ${spot.wind.kmh} km/h — Strong Wind Warning range for coastal waters (25+ knots). Expect rough, blown-out conditions and real difficulty paddling, even if the direction looks favourable.`);
     }
     if (input.waveType === 'large' && isNoviceSkill(input.skill)) {
       warnings.push(`You've asked for large, advanced waves, but you're at ${skillLabel(input.skill)} level. Barrels and bigger swell take a lot of experience to surf safely — build up gradually or go with someone advanced who can help you judge it.`);

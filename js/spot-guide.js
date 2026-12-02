@@ -92,7 +92,7 @@
           </div>
           <div class="gear-card">
             <h4>Right now</h4>
-            <p><strong>${conditions.swell.height}m @ ${conditions.swell.period}s</strong> swell &middot; ${conditions.wind.speed}kn ${conditions.wind.dir} (${windQualityLabel(conditions.wind.quality)}) &middot; ${conditions.waterTemp}&deg;C water</p>
+            <p><strong>${conditions.swell.height}m @ ${conditions.swell.period}s</strong> swell &middot; ${conditions.wind.kmh} km/h ${conditions.wind.dir} (${windQualityLabel(conditions.wind.quality)}) &middot; ${conditions.waterTemp}&deg;C water</p>
           </div>
           <div class="gear-card">
             <h4>${tideTitle}</h4>

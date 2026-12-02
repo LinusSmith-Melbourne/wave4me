@@ -46,7 +46,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Wave4Me</span>
-      <span>Privacy &middot; <a href="terms.html" style="color:inherit; text-decoration:underline;">Terms</a></span>
+      <span><a href="privacy.html" style="color:inherit; text-decoration:underline;">Privacy</a> &middot; <a href="terms.html" style="color:inherit; text-decoration:underline;">Terms</a></span>
     </div>
   `;
 
