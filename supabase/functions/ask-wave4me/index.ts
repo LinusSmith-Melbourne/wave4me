@@ -43,7 +43,7 @@ TROUBLESHOOTING
 - If no spots show up nearby, try increasing the max travel distance — the closest options always show even if none are in range.
 
 CONTACT
-- If you can't answer something, say so honestly and suggest the user check the About page. Do not invent contact details.`
+- For anything you can't resolve, or for partnership enquiries (surf schools, board shops, forecasters), point the user to contact@wave4me.com.`
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {

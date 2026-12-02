@@ -149,6 +149,72 @@
     return { data: null, error: error };
   }
 
+  async function requireUser(message) {
+    const c = getClient();
+    if (!c) return { error: { message: 'Accounts aren\'t set up yet.' } };
+    const session = await getSession();
+    if (!session) return { error: { message: message } };
+    return { c: c, userId: session.user.id };
+  }
+
+  async function getSessions() {
+    const u = await requireUser('Sign in to see your sessions.');
+    if (u.error) return [];
+    const { data, error } = await u.c.from('surf_sessions').select('*').eq('user_id', u.userId)
+      .order('surfed_on', { ascending: false }).order('created_at', { ascending: false });
+    return error || !data ? [] : data;
+  }
+
+  async function addSession(entry) {
+    const u = await requireUser('Sign in to log a session.');
+    if (u.error) return { data: null, error: u.error };
+    const row = {
+      user_id: u.userId,
+      spot_name: entry.spot_name,
+      surfed_on: entry.surfed_on,
+      rating: entry.rating || null,
+      board: entry.board || null,
+      notes: entry.notes || null
+    };
+    const { data, error } = await u.c.from('surf_sessions').insert(row).select().maybeSingle();
+    return { data: data, error: error };
+  }
+
+  async function deleteSession(id) {
+    const u = await requireUser('Sign in to manage your sessions.');
+    if (u.error) return { error: u.error };
+    const { error } = await u.c.from('surf_sessions').delete().eq('id', id).eq('user_id', u.userId);
+    return { error: error };
+  }
+
+  async function getAlerts() {
+    const u = await requireUser('Sign in to see your alerts.');
+    if (u.error) return [];
+    const { data, error } = await u.c.from('surf_alerts').select('*').eq('user_id', u.userId);
+    return error || !data ? [] : data;
+  }
+
+  async function saveAlert(spotName, criteria) {
+    const u = await requireUser('Sign in to set alerts.');
+    if (u.error) return { data: null, error: u.error };
+    const row = {
+      user_id: u.userId,
+      spot_name: spotName,
+      min_swell: criteria.min_swell == null ? null : criteria.min_swell,
+      max_wind_kmh: criteria.max_wind_kmh == null ? null : criteria.max_wind_kmh,
+      offshore_only: !!criteria.offshore_only
+    };
+    const { data, error } = await u.c.from('surf_alerts').upsert(row, { onConflict: 'user_id,spot_name' }).select().maybeSingle();
+    return { data: data, error: error };
+  }
+
+  async function deleteAlert(spotName) {
+    const u = await requireUser('Sign in to manage your alerts.');
+    if (u.error) return { error: u.error };
+    const { error } = await u.c.from('surf_alerts').delete().eq('user_id', u.userId).eq('spot_name', spotName);
+    return { error: error };
+  }
+
   async function parseFunctionError(error) {
     if (error && error.context && typeof error.context.json === 'function') {
       try {
@@ -188,6 +254,12 @@
     getFavorites: getFavorites,
     addFavorite: addFavorite,
     removeFavorite: removeFavorite,
+    getSessions: getSessions,
+    addSession: addSession,
+    deleteSession: deleteSession,
+    getAlerts: getAlerts,
+    saveAlert: saveAlert,
+    deleteAlert: deleteAlert,
     invokeFunction: invokeFunction,
     askChatbot: askChatbot
   };

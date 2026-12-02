@@ -42,7 +42,14 @@
           <li><a href="tips.html">Tips &amp; Resources</a></li>
         </ul>
       </div>
-      ${CHAT_ENABLED ? '<div><h4>Help</h4><ul><li><button type="button" class="footer-link-btn" data-open-chat>Ask Wave4Me</button></li></ul></div>' : ''}
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:contact@wave4me.com">contact@wave4me.com</a></li>
+          <li><a href="mailto:contact@wave4me.com?subject=Partnership%20enquiry">Partner with us</a></li>
+          ${CHAT_ENABLED ? '<li><button type="button" class="footer-link-btn" data-open-chat>Ask Wave4Me</button></li>' : ''}
+        </ul>
+      </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Wave4Me</span>

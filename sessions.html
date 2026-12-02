@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Sessions — Wave4Me</title>
+<meta name="description" content="Log your surf sessions and see which spots work best for you.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/wave4me-icon.jpg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0EA0C7">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="sessions">
+
+<nav class="nav" id="site-nav"></nav>
+
+<div class="page-header">
+  <span class="page-eyebrow">My Sessions</span>
+  <h1 class="page-title display" id="sessTitle">Your surf log</h1>
+  <p class="page-lede" id="sessLede">Log where you surfed, how it was and what you rode, then see which spots work best for you.</p>
+</div>
+
+<section class="section">
+  <div class="form-shell" id="sessShell">
+    <div class="report-note"><div>Loading your sessions…</div></div>
+  </div>
+</section>
+
+<footer class="footer" id="site-footer"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/partials.js"></script>
+<script src="js/db.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/liveData.js"></script>
+<script src="js/recommendations.js"></script>
+<script src="js/sessions.js"></script>
+</body>
+</html>
