@@ -33,7 +33,7 @@
       </div>
       <div>
         <h4>Quick links</h4>
-        <ul>
+        <ul class="footer-links-grid">
           <li><a href="find-my-wave.html">Find My Wave</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="account.html">My Account</a></li>
