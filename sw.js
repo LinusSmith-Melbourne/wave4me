@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wave4me-shell-v17';
+const CACHE_NAME = 'wave4me-shell-v18';
 
 const SHELL_FILES = [
   '/index.html',
@@ -10,6 +10,7 @@ const SHELL_FILES = [
   '/guides.html',
   '/spot-guide.html',
   '/tips.html',
+  '/terms.html',
   '/css/styles.css',
   '/js/partials.js',
   '/js/db.js',
