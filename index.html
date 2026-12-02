@@ -5,11 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wave4Me — Find the Wave4Me</title>
 <meta name="description" content="Wave4Me matches you to the best nearby surf spot using your ability, gear, and live ocean conditions.">
+<link rel="canonical" href="https://wave4me.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wave4Me">
+<meta property="og:url" content="https://wave4me.com/">
+<meta property="og:title" content="Wave4Me — Find the Wave4Me">
+<meta property="og:description" content="Wave4Me matches you to the best nearby surf spot using your ability, gear, and live ocean conditions.">
+<meta property="og:image" content="https://wave4me.com/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Wave4Me — Find the Wave4Me">
+<meta name="twitter:description" content="Wave4Me matches you to the best nearby surf spot using your ability, gear, and live ocean conditions.">
+<meta name="twitter:image" content="https://wave4me.com/assets/icon-512.png">
 <link rel="icon" href="assets/wave4me-icon.jpg">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0EA0C7">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Wave4Me",
+  "url": "https://wave4me.com/",
+  "logo": "https://wave4me.com/assets/icon-512.png",
+  "founder": {
+    "@type": "Person",
+    "name": "Linus Smith",
+    "url": "https://linussmith.com/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Wave4Me",
+  "url": "https://wave4me.com/"
+}
+</script>
 </head>
 <body data-page="home">
 
@@ -17,15 +50,59 @@
 
 <header class="hero">
   <div class="hero-poster">
-    <svg class="wave-layer back" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <path d="M0,120 C 200,180 400,60 720,110 C 1040,160 1240,80 1440,130 L1440,220 L0,220 Z" fill="#1B5C7D" opacity="0.55"/>
+    <div class="hero-grid"></div>
+    <div class="hero-ring" style="width:280px; height:280px;"></div>
+    <div class="hero-ring" style="width:480px; height:480px;"></div>
+
+    <div class="hero-readout" style="left:9%; top:9%;"><span class="k">SWELL</span><span class="v">1.2M @ 11S</span></div>
+    <div class="hero-readout" style="left:68%; top:12%; animation-delay:-1.5s;"><span class="k">WIND</span><span class="v">8KT SW</span></div>
+    <div class="hero-readout-wrap" style="left:50%; top:1.5%;">
+      <div class="hero-readout" style="position:static; animation-delay:-2.2s;"><span class="k">WATER</span><span class="v">19&deg;C</span></div>
+    </div>
+
+    <svg class="hero-tide" viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <path d="M0,90 C90,30 180,150 270,90 C360,30 450,150 540,90 C630,30 720,150 810,90 C900,30 990,150 1080,90 C1170,30 1260,150 1350,90 C1440,30 1530,150 1440,90"/>
+      <path d="M1440,90 C1530,30 1620,150 1710,90 C1800,30 1890,150 1980,90 C2070,30 2160,150 2250,90 C2340,30 2430,150 2520,90 C2610,30 2700,150 2790,90 C2880,30 2970,150 2880,90"/>
     </svg>
-    <svg class="wave-layer mid" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <path d="M0,150 C 220,100 460,190 760,140 C 1060,90 1260,170 1440,150 L1440,220 L0,220 Z" fill="#2E7EA6" opacity="0.8"/>
-    </svg>
-    <svg class="wave-layer front" viewBox="0 0 1440 220" preserveAspectRatio="none">
-      <path d="M0,170 C 240,140 480,200 760,165 C 1040,130 1280,190 1440,170 L1440,220 L0,220 Z" fill="#123240"/>
-    </svg>
+    <div class="hero-tide-fade"></div>
+    <div class="hero-tide-label">TIDE &middot; RISING &middot; TURNS 4:12PM</div>
+
+    <div class="hero-surfer-track">
+      <div class="hero-surfer" style="left:5.25%; animation-delay:-.4s;">
+        <svg viewBox="8 5 30 29">
+          <path class="board" d="M36,32 Q29,19 10,12 Q17,25 36,32 Z"/>
+          <circle class="head" cx="18" cy="9" r="2.6"/>
+          <path class="rider" stroke-width="2.3" stroke-linecap="round" fill="none" d="M17.3,11.4 L20,19"/>
+          <path class="rider" stroke-width="2.3" stroke-linecap="round" fill="none" d="M20,19 L27,23.5"/>
+          <path class="rider" stroke-width="2.3" stroke-linecap="round" fill="none" d="M20,19 L16,18"/>
+          <path class="rider" stroke-width="2.1" stroke-linecap="round" fill="none" d="M18.7,13 L26,10"/>
+          <path class="rider" stroke-width="2.1" stroke-linecap="round" fill="none" d="M18.7,13 L11,17"/>
+        </svg>
+      </div>
+      <div class="hero-surfer" style="left:42.75%; animation-delay:-1.6s;">
+        <svg viewBox="8 5 30 29">
+          <path class="board" d="M36,32 Q29,19 10,12 Q17,25 36,32 Z"/>
+          <circle class="head" cx="18" cy="9" r="2.6"/>
+          <path class="rider" stroke-width="2.3" stroke-linecap="round" fill="none" d="M17.3,11.4 L20,19"/>
+          <path class="rider" stroke-width="2.3" stroke-linecap="round" fill="none" d="M20,19 L27,23.5"/>
+          <path class="rider" stroke-width="2.3" stroke-linecap="round" fill="none" d="M20,19 L16,18"/>
+          <path class="rider" stroke-width="2.1" stroke-linecap="round" fill="none" d="M18.7,13 L26,10"/>
+          <path class="rider" stroke-width="2.1" stroke-linecap="round" fill="none" d="M18.7,13 L11,17"/>
+        </svg>
+      </div>
+      <div class="hero-surfer" style="left:80.25%; width:26px; height:26px; animation-delay:-.9s;">
+        <svg viewBox="8 5 30 29">
+          <path class="board" d="M36,32 Q29,19 10,12 Q17,25 36,32 Z"/>
+          <circle class="head" cx="18" cy="9" r="2.6"/>
+          <path class="rider" stroke-width="2.3" stroke-linecap="round" fill="none" d="M17.3,11.4 L20,19"/>
+          <path class="rider" stroke-width="2.3" stroke-linecap="round" fill="none" d="M20,19 L27,23.5"/>
+          <path class="rider" stroke-width="2.3" stroke-linecap="round" fill="none" d="M20,19 L16,18"/>
+          <path class="rider" stroke-width="2.1" stroke-linecap="round" fill="none" d="M18.7,13 L26,10"/>
+          <path class="rider" stroke-width="2.1" stroke-linecap="round" fill="none" d="M18.7,13 L11,17"/>
+        </svg>
+      </div>
+    </div>
+
     <div class="hero-copy">
       <h1 class="hero-title display">Find the Wave4Me</h1>
       <p class="hero-sub">Tell us who you are and how you surf — Wave4Me matches you to the best conditions nearby, right now.</p>

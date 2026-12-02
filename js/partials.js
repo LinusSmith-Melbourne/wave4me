@@ -36,6 +36,7 @@
           <li><a href="account.html">My Account</a></li>
           <li><a href="favorites.html">My Favourites</a></li>
           <li><a href="guides.html">Spot Guides</a></li>
+          <li><a href="tips.html">Tips &amp; Resources</a></li>
         </ul>
       </div>
       <div>

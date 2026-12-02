@@ -505,9 +505,78 @@
     return SPOTS.slice();
   }
 
+  /*
+   * Spot descriptions are generated entirely from data already in SPOTS
+   * (coastBearing, difficulty, bestTimes, state) — no invented local
+   * knowledge. A per-name seed picks between honest phrasing variants so
+   * 176 spots don't all read identically, without any two spots' facts
+   * getting mixed up.
+   */
+  function hashSeed(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) { h = (h * 31 + str.charCodeAt(i)) >>> 0; }
+    return h;
+  }
+
+  function degToCompassWord(deg) {
+    const dirs = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+    return dirs[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
+  }
+
+  const OPENERS = [
+    function (name, state, facing) { return `${name} is a ${facing}-facing break on the ${state} coast.`; },
+    function (name, state, facing) { return `On the ${state} coast, ${name} faces ${facing}.`; },
+    function (name, state, facing) { return `${name} sits on the ${state} coast, facing out to the ${facing}.`; },
+    function (name, state, facing) { return `Facing ${facing}, ${name} is one of the spots dotted along the ${state} coast.`; }
+  ];
+
+  const DIFFICULTY_SENTENCES = {
+    beginner: [
+      "It's an easygoing, forgiving wave that suits newer surfers.",
+      "It's a friendly, low-pressure spot for building confidence.",
+      "It's a gentle, welcoming break for surfers still finding their feet."
+    ],
+    intermediate: [
+      "It's a step up that rewards a bit of experience.",
+      "It's punchier than a beginner beach break — worth having a few sessions under your belt first.",
+      "It's a solid test for an intermediate surfer, without being intimidating."
+    ],
+    advanced: [
+      "It's a serious wave, best left to experienced surfers.",
+      "It's a heavier, more technical break — not the place to be learning.",
+      "It demands respect and rewards experience over enthusiasm."
+    ]
+  };
+
+  function timeSentence(bestTimes, offshore) {
+    const key = bestTimes.slice().join(',');
+    if (key === 'dawn,morning') {
+      return `Look for a light ${offshore} wind and get there early — it tends to fade once the wind swings onshore later in the day.`;
+    }
+    if (key === 'dawn,morning,afternoon') {
+      return `A light ${offshore} wind keeps it clean for most of the day, aside from the usual midday lull.`;
+    }
+    if (key === 'dawn,morning,midday,afternoon') {
+      return `With a light ${offshore} wind it holds its shape from dawn right through the afternoon — one of the more consistent options nearby.`;
+    }
+    return `A light ${offshore} wind is the ideal, so check conditions before you head out.`;
+  }
+
+  function describeSpot(spot) {
+    const seed = hashSeed(spot.name);
+    const facing = degToCompassWord(spot.coastBearing);
+    const offshore = degToCompassWord((spot.coastBearing + 180) % 360);
+    const opener = OPENERS[seed % OPENERS.length](spot.name, spot.state, facing);
+    const diffOptions = DIFFICULTY_SENTENCES[spot.difficulty] || DIFFICULTY_SENTENCES.intermediate;
+    const diffLine = diffOptions[Math.floor(seed / OPENERS.length) % diffOptions.length];
+    const timeLine = timeSentence(spot.bestTimes, offshore);
+    return `${opener} ${diffLine} ${timeLine}`;
+  }
+
   window.Wave4Me = window.Wave4Me || {};
   window.Wave4Me.recommend = recommend;
   window.Wave4Me.simulateTide = simulateTide;
   window.Wave4Me.getSpotByNames = getSpotByNames;
   window.Wave4Me.getAllSpots = getAllSpots;
+  window.Wave4Me.describeSpot = describeSpot;
 })();

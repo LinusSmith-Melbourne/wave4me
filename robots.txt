@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /account.html
+Disallow: /favorites.html
+Disallow: /reset-password.html
+Disallow: /spot-guide.html
+Disallow: /tips.html
+
+Sitemap: https://wave4me.com/sitemap.xml

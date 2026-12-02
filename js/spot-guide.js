@@ -59,7 +59,7 @@
     ledeEl.textContent = `${spot.state} · ${skillLabel(spot.difficulty)}`;
     shell.innerHTML = `
       <div class="report-note">
-        <div><strong>Full spot guides are a Shredder perk.</strong> Live conditions, real tide, and driving directions for ${escapeHtml(spot.name)} are available on the Shredder plan ($10/month). <a href="account.html">Upgrade to Shredder</a>.</div>
+        <div><strong>Full spot guides are a Shredder perk.</strong> A written spot overview, live conditions, real tide, and driving directions for ${escapeHtml(spot.name)} are available on the Shredder plan ($10/month). <a href="account.html">Upgrade to Shredder</a>.</div>
       </div>`;
   }
 
@@ -93,6 +93,7 @@
 
     shell.innerHTML = `
       <div class="report">
+        <p style="color:var(--ink-soft); font-size:1.02rem; line-height:1.6; max-width:42rem; margin:0 0 1.25rem;">${escapeHtml(window.Wave4Me.describeSpot(spot))}</p>
         <div class="gear-grid">
           <div class="gear-card">
             <h4>Best conditions</h4>

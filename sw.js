@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wave4me-shell-v3';
+const CACHE_NAME = 'wave4me-shell-v11';
 
 const SHELL_FILES = [
   '/index.html',
@@ -9,6 +9,7 @@ const SHELL_FILES = [
   '/favorites.html',
   '/guides.html',
   '/spot-guide.html',
+  '/tips.html',
   '/css/styles.css',
   '/js/partials.js',
   '/js/db.js',
@@ -21,6 +22,7 @@ const SHELL_FILES = [
   '/js/favorites.js',
   '/js/guides.js',
   '/js/spot-guide.js',
+  '/js/tips.js',
   '/manifest.json',
   '/assets/wave4me-icon.jpg',
   '/assets/icon-192.png',
