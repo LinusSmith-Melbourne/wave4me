@@ -398,11 +398,24 @@
     return gap * 30;
   }
 
-  function waveTypeMatches(waveType, swellHeight) {
-    if (waveType === 'small') return swellHeight <= 1.0;
-    if (waveType === 'intermediate') return swellHeight > 1.0 && swellHeight <= 1.6;
-    if (waveType === 'large') return swellHeight > 1.6;
-    return null;
+  // Wave-size choices are multi-select: a spot matches if its swell fits ANY chosen band.
+  // Bands deliberately overlap (e.g. "small" includes "tiny") so ticking either works.
+  const WAVE_BANDS = {
+    tiny: function (h) { return h <= 0.5; },
+    small: function (h) { return h <= 1.0; },
+    'chest-head': function (h) { return h >= 1.0 && h <= 1.4; },
+    intermediate: function (h) { return h > 1.0 && h <= 1.6; },
+    large: function (h) { return h > 1.6; }
+  };
+
+  function normalizeWaveTypes(input) {
+    const raw = Array.isArray(input.waveTypes) ? input.waveTypes : String(input.waveType || '').split(',');
+    return raw.map(function (t) { return String(t).trim(); }).filter(function (t) { return WAVE_BANDS[t]; });
+  }
+
+  function waveTypeMatches(waveTypes, swellHeight) {
+    if (!waveTypes || !waveTypes.length) return null;
+    return waveTypes.some(function (t) { return WAVE_BANDS[t](swellHeight); });
   }
 
   // Swell-height range (m) each board type is happiest in. A rider can bring several
@@ -445,7 +458,7 @@
     if (spot.bestTimes.indexOf(input.preferredTime) !== -1) score += 18;
     if (spot.wind.quality === 'offshore') score += 12;
     if (spot.wind.quality === 'onshore') score -= 14;
-    const wantsMatch = waveTypeMatches(input.waveType, spot.swell.height);
+    const wantsMatch = waveTypeMatches(input.waveTypes, spot.swell.height);
     if (wantsMatch === true) score += 22;
     if (wantsMatch === false) score -= 18;
     const boardFit = bestBoardFor(input.boards, spot.swell.height);
@@ -476,7 +489,7 @@
     } else if (spot.wind.speed >= 25) {
       warnings.push(`Wind is ${spot.wind.kmh} km/h — Strong Wind Warning range for coastal waters (25+ knots). Expect rough, blown-out conditions and real difficulty paddling, even if the direction looks favourable.`);
     }
-    if (input.waveType === 'large' && isNoviceSkill(input.skill)) {
+    if ((input.waveTypes || []).indexOf('large') !== -1 && isNoviceSkill(input.skill)) {
       warnings.push(`You've asked for large, advanced waves, but you're at ${skillLabel(input.skill)} level. Barrels and bigger swell take a lot of experience to surf safely — build up gradually or go with someone advanced who can help you judge it.`);
     }
     if (spot.swell.period <= 8 && spot.swell.height >= 1.0) {
@@ -505,7 +518,7 @@
     return {
       skillMatch: DIFFICULTY_RANK[spot.difficulty] - SKILL_RANK[input.skill] <= 0,
       windOffshore: spot.wind.quality === 'offshore',
-      waveTypeMatch: waveTypeMatches(input.waveType, spot.swell.height) === true,
+      waveTypeMatch: waveTypeMatches(input.waveTypes, spot.swell.height) === true,
       bestTimeMatch: spot.bestTimes.indexOf(input.preferredTime) !== -1
     };
   }
@@ -597,7 +610,8 @@
     return chosen;
   }
 
-  async function recommend(input) {
+  async function recommend(rawInput) {
+    const input = Object.assign({}, rawInput, { waveTypes: normalizeWaveTypes(rawInput) });
     let userCoords = input.userCoords || null;
     let usedFallbackLocation = false;
     if (!userCoords) {

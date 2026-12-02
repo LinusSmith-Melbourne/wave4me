@@ -30,7 +30,9 @@
   ];
   const WAVE_TYPES = [
     ['any', "I don't mind"],
+    ['tiny', 'Tiny, knee-high (under 0.5 m)'],
     ['small', 'Small, beginner waves'],
+    ['chest-head', 'Chest-to-head high (1.0\u20131.4 m)'],
     ['intermediate', 'Intermediate-level waves'],
     ['large', 'Large, advanced waves (barrels)']
   ];
@@ -127,11 +129,24 @@
     }).join('');
 
     const waveTypeList = document.getElementById('profileWaveTypeList');
+    const savedWaveTypes = (profile && profile.wave_type ? String(profile.wave_type).split(',') : [])
+      .map(function (t) { return t.trim(); }).filter(function (t) { return t && t !== 'any'; });
     waveTypeList.innerHTML = WAVE_TYPES.map(function (w) {
-      const isDefault = !profile && w[0] === 'any';
-      const checked = (profile && profile.wave_type === w[0]) || isDefault ? ' checked' : '';
-      return `<label class="choice"><input type="radio" name="profileWaveType" value="${w[0]}"${checked}><span>${w[1]}</span></label>`;
+      const checked = (w[0] === 'any' ? savedWaveTypes.length === 0 : savedWaveTypes.indexOf(w[0]) !== -1) ? ' checked' : '';
+      return `<label class="choice"><input type="checkbox" name="profileWaveType" value="${w[0]}"${checked}><span>${w[1]}</span></label>`;
     }).join('');
+    const waveBoxes = Array.prototype.slice.call(waveTypeList.querySelectorAll('input[name="profileWaveType"]'));
+    const waveAny = waveBoxes.filter(function (b) { return b.value === 'any'; })[0];
+    waveBoxes.forEach(function (box) {
+      box.addEventListener('change', function () {
+        if (box === waveAny && box.checked) {
+          waveBoxes.forEach(function (b) { if (b !== waveAny) b.checked = false; });
+        } else if (box.checked) {
+          waveAny.checked = false;
+        }
+        if (!waveBoxes.some(function (b) { return b.checked; })) waveAny.checked = true;
+      });
+    });
 
     const boardsList = document.getElementById('profileBoardsList');
     const ownedBoards = (profile && profile.boards) || [];
@@ -170,12 +185,12 @@
     profileSaved.textContent = '';
 
     const skillEl = document.querySelector('input[name="profileSkill"]:checked');
-    const waveTypeEl = document.querySelector('input[name="profileWaveType"]:checked');
+    const waveTypes = Array.prototype.slice.call(document.querySelectorAll('input[name="profileWaveType"]:checked')).map(function (el) { return el.value; }).filter(function (v) { return v !== 'any'; });
     const boards = Array.prototype.slice.call(document.querySelectorAll('input[name="profileBoards"]:checked')).map(function (el) { return el.value; });
 
     const result = await db.saveProfile({
       skill: skillEl ? skillEl.value : 'intermediate',
-      wave_type: waveTypeEl ? waveTypeEl.value : 'any',
+      wave_type: waveTypes.length ? waveTypes.join(',') : 'any',
       boards: boards,
       max_travel: Number(document.getElementById('profileMaxTravel').value),
       preferred_hour: Number(document.getElementById('profilePreferredHour').value),

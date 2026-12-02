@@ -39,6 +39,23 @@
     dayList.innerHTML = html;
   }
 
+  // "I don't mind" is exclusive: picking a size clears it, picking it clears the sizes,
+  // and clearing everything falls back to it.
+  (function wireWaveTypeChoices() {
+    const boxes = Array.prototype.slice.call(form.querySelectorAll('input[name="waveType"]'));
+    const anyBox = boxes.filter(function (b) { return b.value === 'any'; })[0];
+    boxes.forEach(function (box) {
+      box.addEventListener('change', function () {
+        if (box === anyBox && box.checked) {
+          boxes.forEach(function (b) { if (b !== anyBox) b.checked = false; });
+        } else if (box.checked && anyBox) {
+          anyBox.checked = false;
+        }
+        if (!boxes.some(function (b) { return b.checked; }) && anyBox) anyBox.checked = true;
+      });
+    });
+  })();
+
   renderDayOptions();
 
   async function loadProfileAndPrefill() {
@@ -54,8 +71,10 @@
       if (el) el.checked = true;
     }
     if (profile.wave_type) {
-      const el = form.querySelector(`input[name="waveType"][value="${profile.wave_type}"]`);
-      if (el) el.checked = true;
+      const saved = String(profile.wave_type).split(',').map(function (t) { return t.trim(); }).filter(function (t) { return t && t !== 'any'; });
+      if (saved.length) {
+        form.querySelectorAll('input[name="waveType"]').forEach(function (el) { el.checked = saved.indexOf(el.value) !== -1; });
+      }
     }
     if (profile.boards && profile.boards.length) {
       profile.boards.forEach(function (b) {
@@ -230,7 +249,7 @@
 
   function collectInput() {
     const skillEl = form.querySelector('input[name="skill"]:checked');
-    const waveTypeEl = form.querySelector('input[name="waveType"]:checked');
+    const waveTypes = Array.prototype.slice.call(form.querySelectorAll('input[name="waveType"]:checked')).map(function (el) { return el.value; }).filter(function (v) { return v !== 'any'; });
     const boards = Array.prototype.slice.call(form.querySelectorAll('input[name="boards"]:checked')).map(function (el) { return el.value; });
     const preferredHour = Number(document.getElementById('preferredHour').value);
     const dayOffsetEl = form.querySelector('input[name="dayOffset"]:checked');
@@ -241,7 +260,8 @@
       userCoords: userCoords,
       maxTravel: Number(maxTravelInput.value),
       skill: skillEl ? skillEl.value : 'intermediate',
-      waveType: waveTypeEl ? waveTypeEl.value : 'any',
+      waveTypes: waveTypes,
+      waveType: waveTypes.length ? waveTypes.join(',') : 'any',
       dayOffset: dayOffset,
       preferredHour: preferredHour,
       preferredTime: hourToBucket(preferredHour),
@@ -290,13 +310,16 @@
     }[key] || key;
   }
 
-  function waveTypeLabel(key) {
-    return {
-      any: null,
+  function waveTypeLabel(types) {
+    const labels = {
+      tiny: 'tiny, knee-high waves',
       small: 'small, beginner waves',
+      'chest-head': 'chest-to-head high waves',
       intermediate: 'intermediate-level waves',
       large: 'large, advanced waves'
-    }[key] || null;
+    };
+    const list = (types || []).map(function (t) { return labels[t]; }).filter(Boolean);
+    return list.length ? list.join(' or ') : null;
   }
 
   function windQualityLabel(quality) {
@@ -413,7 +436,7 @@
     const badgeClass = hasWarnings ? 'badge-warn' : 'badge-good';
     const badgeText = hasWarnings ? 'Check conditions' : 'Good conditions';
     const top = result.top;
-    const waveTypeText = waveTypeLabel(input.waveType);
+    const waveTypeText = waveTypeLabel(input.waveTypes);
 
     const meters = [
       meterRow('Wave size', `${top.swell.height}m @ ${top.swell.period}s`, swellMeterPct(top.swell.height), ['Flat', 'Ankle', 'Waist', 'Head-high', 'Huge']),
@@ -588,7 +611,7 @@
         msg.textContent = 'Saving…';
         const res = await window.Wave4Me.db.saveProfile({
           skill: input.skill,
-          wave_type: input.waveType,
+          wave_type: input.waveTypes && input.waveTypes.length ? input.waveTypes.join(',') : 'any',
           boards: input.boards,
           max_travel: input.maxTravel,
           preferred_hour: input.preferredHour,

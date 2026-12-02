@@ -120,11 +120,14 @@
 
         <div class="field">
           <label>What size waves do you want?</label>
-          <div class="choice-grid">
-            <label class="choice"><input type="radio" name="waveType" value="any" checked><span>I don't mind</span></label>
-            <label class="choice"><input type="radio" name="waveType" value="small"><span>Small, beginner waves</span></label>
-            <label class="choice"><input type="radio" name="waveType" value="intermediate"><span>Intermediate-level waves</span></label>
-            <label class="choice"><input type="radio" name="waveType" value="large"><span>Large, advanced waves (barrels)</span></label>
+          <p class="hint" style="margin:0 0 0.5rem;">Pick as many as you like.</p>
+          <div class="choice-grid" id="waveTypeList">
+            <label class="choice"><input type="checkbox" name="waveType" value="any" checked><span>I don't mind</span></label>
+            <label class="choice"><input type="checkbox" name="waveType" value="tiny"><span>Tiny, knee-high (under 0.5 m)</span></label>
+            <label class="choice"><input type="checkbox" name="waveType" value="small"><span>Small, beginner waves</span></label>
+            <label class="choice"><input type="checkbox" name="waveType" value="chest-head"><span>Chest-to-head high (1.0&ndash;1.4 m)</span></label>
+            <label class="choice"><input type="checkbox" name="waveType" value="intermediate"><span>Intermediate-level waves</span></label>
+            <label class="choice"><input type="checkbox" name="waveType" value="large"><span>Large, advanced waves (barrels)</span></label>
           </div>
         </div>
 
