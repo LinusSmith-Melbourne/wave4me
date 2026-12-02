@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wave4me-shell-v15';
+const CACHE_NAME = 'wave4me-shell-v16';
 
 const SHELL_FILES = [
   '/index.html',

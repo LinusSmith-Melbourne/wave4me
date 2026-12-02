@@ -1,4 +1,7 @@
 (function () {
+  // Flip to true once the Anthropic API key has credit (see supabase/functions/ask-wave4me).
+  const CHAT_ENABLED = false;
+
   const NAV_HTML = `
     <div class="nav-inner">
       <a class="nav-brand" href="index.html">
@@ -44,7 +47,7 @@
         <ul>
           <li><a href="mailto:contact@wave4me.com">contact@wave4me.com</a></li>
           <li><a href="mailto:contact@wave4me.com?subject=Partnership%20enquiry">Partner with us</a></li>
-          <li><button type="button" class="footer-link-btn" data-open-chat>Ask Wave4Me</button></li>
+          ${CHAT_ENABLED ? '<li><button type="button" class="footer-link-btn" data-open-chat>Ask Wave4Me</button></li>' : ''}
         </ul>
       </div>
     </div>
@@ -98,7 +101,7 @@
     if (navSlot) navSlot.innerHTML = NAV_HTML;
     const footerSlot = document.getElementById('site-footer');
     if (footerSlot) footerSlot.innerHTML = FOOTER_HTML;
-    if (!document.querySelector('.chat-fab-wrap')) {
+    if (CHAT_ENABLED && !document.querySelector('.chat-fab-wrap')) {
       document.body.insertAdjacentHTML('beforeend', CHAT_FAB_HTML);
     }
   }
