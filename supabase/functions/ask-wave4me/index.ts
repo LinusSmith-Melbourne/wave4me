@@ -86,7 +86,12 @@ Deno.serve(async (req) => {
     if (!anthropicRes.ok) {
       const detail = await anthropicRes.text()
       console.error('Anthropic API error', anthropicRes.status, detail)
-      return new Response(JSON.stringify({ error: 'Ask Wave4Me is unavailable right now — try again shortly.' }), {
+      let upstream: { status: number; type?: string; message?: string } = { status: anthropicRes.status }
+      try {
+        const parsed = JSON.parse(detail)
+        upstream = { status: anthropicRes.status, type: parsed?.error?.type, message: parsed?.error?.message }
+      } catch (_) { /* non-JSON upstream body */ }
+      return new Response(JSON.stringify({ error: 'Ask Wave4Me is unavailable right now — try again shortly.', upstream }), {
         status: 502,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })

@@ -72,6 +72,7 @@
       </div>` : '';
 
     const tide = realTide || window.Wave4Me.simulateTide(spot.name, 0, currentHour);
+    const tideTitle = realTide ? 'Tide' : 'Tide (estimate)';
     const tideText = tideLabel(tide.phase, tide.direction) + ` · turns ${tide.tideTime}`;
 
     const localKnowledgeHtml = (spot.hazards && spot.hazards.length) ? `
@@ -94,7 +95,7 @@
             <p><strong>${conditions.swell.height}m @ ${conditions.swell.period}s</strong> swell &middot; ${conditions.wind.speed}kn ${conditions.wind.dir} (${windQualityLabel(conditions.wind.quality)}) &middot; ${conditions.waterTemp}&deg;C water</p>
           </div>
           <div class="gear-card">
-            <h4>Tide</h4>
+            <h4>${tideTitle}</h4>
             <p>${tideText}</p>
           </div>
         </div>

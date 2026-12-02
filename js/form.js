@@ -419,7 +419,7 @@
     const meters = [
       meterRow('Wave size', `${top.swell.height}m @ ${top.swell.period}s`, swellMeterPct(top.swell.height), ['Flat', 'Ankle', 'Waist', 'Head-high', 'Huge']),
       meterRow('Cleanliness', `${top.wind.speed}kn ${top.wind.dir}, ${windQualityLabel(top.wind.quality)}`, windMeterPct(top.wind.quality, top.wind.speed), ['Blown out', 'Choppy', 'Textured', 'Clean', 'Glassy']),
-      meterRow('Tide movement', `${tideLabel(top.tide, top.tideDirection)} &middot; turns ${top.tideTime}`, tideMeterPct(top.tide, top.tideDirection), ['Low', 'Rising', 'Mid', 'Filling', 'High']),
+      meterRow(result.usedRealTide ? 'Tide movement' : 'Tide movement (estimate)', `${tideLabel(top.tide, top.tideDirection)} &middot; turns ${top.tideTime}`, tideMeterPct(top.tide, top.tideDirection), ['Low', 'Rising', 'Mid', 'Filling', 'High']),
       meterRow('Water temp', `${top.waterTemp}&deg;C &middot; ${result.wetsuit.suit}`, waterTempMeterPct(top.waterTemp), ['Cold', 'Cool', 'Mild', 'Warm', 'Hot'])
     ].join('');
 
